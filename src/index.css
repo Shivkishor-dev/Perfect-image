@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-bg-from: #fdfbfb;
+  --color-brand-bg-via: #ebedee;
+  --color-brand-bg-to: #fff1eb;
+  
+  --color-amber-900: #78350f;
+  --color-amber-800: #92400e;
+  --color-amber-700: #b45309;
+  --color-amber-600: #d97706;
+  --color-amber-200: #fde68a;
+  --color-amber-100: #fef3c7;
+  --color-amber-50: #fffbeb;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-gray-800 bg-gradient-to-br from-brand-bg-from via-brand-bg-via to-brand-bg-to min-h-screen;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/50 shadow-xl;
+  }
+  
+  .glass-nav {
+    @apply bg-white/30 backdrop-blur-md border-b border-white/40;
+  }
+  
+  .glass-input {
+    @apply bg-white/50 backdrop-blur-sm border border-white/60 focus:bg-white/70 transition-all;
+  }
+}
+
+.markdown-body {
+  @apply text-gray-700 leading-relaxed;
+}
+
+.markdown-body p {
+  @apply mb-4;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-serif mb-2 mt-4 text-amber-900;
+}
+
+.markdown-body ul, .markdown-body ol {
+  @apply ml-4 mb-4 list-disc;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
